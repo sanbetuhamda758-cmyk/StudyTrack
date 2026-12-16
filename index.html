@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyTrack - Academic Calendar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body style="visibility:hidden;">
+    <header>
+        <div class="dashboard-user" id="dashboardUser">
+
+    <div class="profile-trigger" id="profileTrigger">
+        <img
+            id="dashboardAvatar"
+            src="icons/icon-192.png"
+            alt="Profile Picture"
+        >
+
+        <div class="dashboard-user-info">
+            <span id="dashboardUserName">Loading...</span>
+            <span class="profile-label">My Profile ▼</span>
+        </div>
+    </div>
+
+    <div class="profile-dropdown" id="profileDropdown">
+        <a href="profile.html">My StudyTrack Profile</a>
+    </div>
+
+</div>
+    <h1>STUDY TRACK</h1>
+
+<img
+    src="icons/icon-512.png"
+    alt="StudyTrack Logo"
+    class="header-logo"
+>
+
+<p>Organize Your Studies, Track Your Progress</p>
+
+</header>
+
+    <main>
+        <section class="dashboard">
+            <h2>My Study Dashboard And Analytics</h2>
+
+            <section class="analytics">
+            
+                <div class="analytics-card">
+                    <h3>🔥 Current Study Streak</h3>
+                    <p id="currentStreak">0 Days</p>
+                </div>
+
+                <div class="analytics-card">
+                    <h3>Weekly Study Progress</h3>
+                    <div id="weeklyChart" class="weekly-chart"></div>
+                </div>
+            </section>
+
+            <div class="stats">
+                <div class="card">
+                    <h3>Total Study Days</h3>
+                    <p id="totalDays">0</p>
+                </div>
+                <div class="card">
+                    <h3>Completed Days</h3>
+                    <p id="completedDays">0</p>
+                </div>
+                <div class="card">
+                    <h3>Study Hours</h3>
+                    <p id="studyHours">0</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="calendar-section">
+            <h2>My Academic Calendar</h2>
+            <div class="calendar-header">
+                <button id="prevMonth">Previous</button>
+                <h3 id="monthYear"></h3>
+                <button id="nextMonth">Next</button>
+            </div>
+            <div class="calendar" id="calendar"></div>
+        </section>
+
+        <section class="study-section">
+            <h2>Daily Study Records</h2>
+            <p id="selectedDate">Select a date from the calendar.</p>
+
+            <label for="course">Course:</label>
+            <select id="course">
+                <option value="">Select Course</option>
+            </select>
+
+            <div class="course-management">
+                <label for="newCourse">Add a course to your list:</label>
+                <div class="course-add-row">
+                    <input
+                        type="text"
+                        id="newCourse"
+                        placeholder="Enter a new course name"
+                        maxlength="80"
+                    >
+                    <button type="button" id="addCourse">Add Course</button>
+                </div>
+                <p class="course-hint">Added courses will appear automatically in the Course dropdown.</p>
+
+                <div class="course-remove-row">
+                    <label for="removeCustomCourse">Remove a custom course:</label>
+                    <div class="course-add-row">
+                        <select id="removeCustomCourse">
+                            <option value="">Select a custom course</option>
+                        </select>
+                        <button type="button" id="deleteCourse" class="delete-course-button">
+                            Delete Course
+                        </button>
+                    </div>
+                    <p class="course-hint">Deleting a course removes it from the course list. Existing study records using that course are kept.</p>
+                </div>
+            </div>
+
+            <br><br>
+
+            <label for="hours">Study Hours:</label>
+            <input type="number" id="hours" min="0" max="24" step="1">
+
+            <br><br>
+
+            <label for="notes">What did you study?</label>
+            <textarea id="notes"></textarea>
+
+            <br><br>
+
+            <button id="saveRecord">Save Study Record</button>
+            <button id="cancelEdit" style="display: none;">Cancel Editing</button>
+            <button id="completeDay">Mark Day Completed ✓</button>
+
+            <div class="search-section">
+                <h3>Search My Study Records</h3>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search course, topic, or date..."
+                >
+                <button type="button" id="searchButton">Search</button>
+                <button type="button" id="clearSearch">Clear</button>
+                <div id="searchResults"></div>
+            </div>
+
+            <div id="dailyRecords"></div>
+        </section>
+
+        <section class="timetable">
+            <h2>Weekly Study Timetable</h2>
+            <div class="timetable-form">
+                <input type="text" id="timetableCourse" placeholder="Enter course name">
+
+                <select id="timetableDay">
+                    <option value="Monday">Monday</option>
+                    <option value="Tuesday">Tuesday</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                    <option value="Friday">Friday</option>
+                    <option value="Saturday">Saturday</option>
+                    <option value="Sunday">Sunday</option>
+                </select>
+
+                <label for="startTime">Start time:</label>
+                <input type="time" id="startTime">
+
+                <label for="endTime">End time:</label>
+                <input type="time" id="endTime">
+
+                <button type="button" id="addTimetable">Add to Timetable</button>
+            </div>
+            <div id="timetableDisplay"></div>
+        </section>
+
+        <section class="monthly-report">
+            <h2>Monthly Study Report</h2>
+            <p>Analyze your academic progress month by month.</p>
+
+            <div class="report-selector">
+                <label for="reportMonth">Select Month:</label>
+                <input type="month" id="reportMonth">
+                <button type="button" id="generateReport">Generate Report</button>
+            </div>
+
+            <div class="report-cards">
+                <div class="report-card">
+                    <h3>Total Study Hours</h3>
+                    <p id="monthlyHours">0</p>
+                </div>
+                <div class="report-card">
+                    <h3>Completed Days</h3>
+                    <p id="monthlyCompletedDays">0</p>
+                </div>
+                <div class="report-card">
+                    <h3>Study Days</h3>
+                    <p id="monthlyStudyDays">0</p>
+                </div>
+                <div class="report-card">
+                    <h3>Most-Studied Course</h3>
+                    <p id="mostStudiedCourse">None</p>
+                </div>
+            </div>
+
+            <div class="daily-performance">
+                <h3>Daily Study Performance</h3>
+                <div id="dailyPerformance"></div>
+            </div>
+
+            <div class="monthly-summary">
+                <h3>Monthly Progress Summary</h3>
+                <p id="monthlySummary">Select a month to generate your report.</p>
+            </div>
+        </section>
+
+        <section class="backup-section">
+            <details>
+                <summary>Data Backup &amp; Restore</summary>
+                <div class="backup-content">
+                    <p>Protect your study records by creating a backup.</p>
+                    <div class="backup-controls">
+                        <button type="button" id="exportBackup">Export Backup</button>
+                        <label class="file-picker-label" for="importBackupFile">Choose backup file</label>
+                        <input type="file" id="importBackupFile" accept=".json,application/json">
+                        <button type="button" id="importBackup">Import Backup</button>
+                    </div>
+                    <p id="backupMessage" aria-live="polite"></p>
+                </div>
+            </details>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="supabase-client.js"></script>
+
+<script src="auth-guard.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>

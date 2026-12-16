@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyTrack - My Profile</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .profile-container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .profile-container h2 {
+            text-align: center;
+            color: #2563eb;
+        }
+
+        .profile-form label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        .profile-form input,
+        .profile-form select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .profile-form button {
+            margin-top: 25px;
+            padding: 12px 22px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .profile-picture {
+            text-align: center;
+            margin: 20px;
+        }
+
+        .profile-picture img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .education-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body style="visibility:hidden;">
+
+    <div class="profile-container">
+
+        <h2>My StudyTrack Profile</h2>
+
+        <div class="profile-picture">
+            <img
+                id="profileImage"
+                src="https://placehold.co/110x110?text=Profile"
+                alt="Profile picture"
+            >
+            <br>
+            <input type="file" id="avatarInput" accept="image/*">
+        </div>
+
+        <form id="profileForm" class="profile-form">
+
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" required>
+
+            <label>Email Address</label>
+            <input type="email" id="email" readonly>
+
+            <label for="educationLevel">Education Level</label>
+            <select id="educationLevel" required>
+                <option value="">Select education level</option>
+                <option value="High School">High School</option>
+                <option value="University">University</option>
+            </select>
+
+            <div id="highSchoolSection" class="education-section hidden">
+
+                <h3>High School Information</h3>
+
+                <label for="schoolName">School Name</label>
+                <input type="text" id="schoolName">
+
+                <label for="grade">Grade</label>
+                <select id="grade">
+                    <option value="">Select Grade</option>
+                    <option>Grade 9</option>
+                    <option>Grade 10</option>
+                    <option>Grade 11</option>
+                    <option>Grade 12</option>
+                </select>
+
+                <label for="stream">Academic Stream</label>
+                <input type="text" id="stream"
+                       placeholder="Optional">
+            </div>
+
+            <div id="universitySection" class="education-section hidden">
+
+                <h3>University Information</h3>
+
+                <label for="universityName">University Name</label>
+                <input type="text" id="universityName">
+
+                <label for="department">Department</label>
+                <input type="text" id="department">
+
+                <label for="fieldOfStudy">Field of Study</label>
+                <input type="text" id="fieldOfStudy">
+
+                <label for="academicYear">Academic Year</label>
+                <select id="academicYear">
+                    <option value="">Select Year</option>
+                    <option>Year 1</option>
+                    <option>Year 2</option>
+                    <option>Year 3</option>
+                    <option>Year 4</option>
+                    <option>Year 5</option>
+                    <option>Year 6</option>
+                </select>
+            </div>
+
+            <button type="submit">Save Profile</button>
+
+        </form>
+
+        <p id="profileMessage"></p>
+
+        <button type="button" id="backToDashboard">
+            Back to Dashboard
+        </button>
+
+        <button type="button" id="logoutButton">
+            Log Out
+        </button>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
+    <script src="auth-guard.js"></script>
+    <script src="profile.js"></script>
+
+</body>
+</html>
