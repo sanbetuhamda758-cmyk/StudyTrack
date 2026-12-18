@@ -334,22 +334,43 @@ async function downloadUserSettings() {
 }
 
 async function initializeStudySync() {
+    let currentStep = "Starting initialization";
+
     try {
-        if (!supabaseClient) throw new Error("Supabase client is not initialized.");
+        if (!supabaseClient) {
+            throw new Error("Supabase client is not initialized.");
+        }
+
+        currentStep = "Checking authenticated user";
         const { data, error } = await supabaseClient.auth.getUser();
+
         if (error) throw error;
-        if (!data.user) throw new Error("No authenticated user found. Please sign in again.");
+        if (!data.user) {
+            throw new Error("No authenticated user found.");
+        }
 
         currentUserId = data.user.id;
-        loadAuthenticatedUserData();
 
+        currentStep = "Loading authenticated user data";
+        await loadAuthenticatedUserData();
+
+        currentStep = "Loading deleted record IDs";
         const deletedIds = await getDeletedRecordIds();
+
+        currentStep = "Downloading cloud study records";
         const cloudState = await downloadCloudStudyRecords(deletedIds);
+
+        currentStep = "Uploading local records";
         await uploadLocalOnlyRecords(cloudState.ids, deletedIds);
+
+        currentStep = "Downloading user settings";
         await downloadUserSettings();
+
+        currentStep = "Updating application data";
 
         appDataReady = true;
         settingsSyncReady = true;
+
         writeUserData("studyRecords", studyRecords);
 
         displayCourses();
@@ -360,10 +381,17 @@ async function initializeStudySync() {
         displayTimetable();
         generateMonthlyReport();
 
-        console.log("StudyTrack user data and cloud synchronization initialized.");
+        console.log("StudyTrack initialization successful.");	
+		
     } catch (error) {
-        console.error("StudyTrack initialization failed:", error);
-        alert("StudyTrack could not load your account data. Please refresh the page. If the problem continues, check the Supabase settings tables and RLS policies.");
+        console.error("FAILED AT:", currentStep);
+        console.error("ERROR DETAILS:", error);
+
+        alert(
+            "StudyTrack initialization failed at: " +
+            currentStep +
+            ". Check the browser console."
+        );
     }
 }
 
